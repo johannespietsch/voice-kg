@@ -1,0 +1,11 @@
+{
+  "expo": {
+    "name": "voice_ai_kg",
+    "slug": "voice_ai_kg",
+    "version": "1.0.0",
+    "plugins": [
+      "expo-sqlite",
+      "expo-router"
+    ]
+  }
+}
