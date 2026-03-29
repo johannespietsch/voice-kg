@@ -1,11 +1,57 @@
 {
   "expo": {
-    "name": "voice_ai_kg",
-    "slug": "voice_ai_kg",
+    "name": "VoiceKG",
+    "slug": "voice-kg",
     "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#0a0a0a"
+    },
+    "ios": {
+      "bundleIdentifier": "com.voicekg.app",
+      "supportsTablet": false,
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "VoiceKG needs microphone access to record voice notes that are transcribed locally on your device. Audio never leaves your device.",
+        "NSCameraUsageDescription": "VoiceKG does not use the camera."
+      }
+    },
+    "android": {
+      "package": "com.voicekg.app",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0a0a0a"
+      },
+      "permissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.RECEIVE_BOOT_COMPLETED",
+        "android.permission.VIBRATE",
+        "android.permission.USE_FULL_SCREEN_INTENT"
+      ]
+    },
     "plugins": [
       "expo-sqlite",
-      "expo-router"
-    ]
+      "expo-router",
+      [
+        "expo-av",
+        {
+          "microphonePermission": "VoiceKG needs microphone access to record voice notes that are transcribed locally on your device. Audio never leaves your device."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification-icon.png",
+          "color": "#6366f1",
+          "sounds": []
+        }
+      ]
+    ],
+    "scheme": "voicekg",
+    "web": {
+      "bundler": "metro"
+    }
   }
 }
