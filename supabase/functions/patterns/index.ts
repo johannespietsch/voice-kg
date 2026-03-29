@@ -87,7 +87,7 @@ Deno.serve(async (req) => {
     if (notifications.length > 0) {
       const pushToken = await getPushToken(user_id);
       if (pushToken) {
-        await Promise.all(
+        await Promise.allSettled(
           notifications.map((body) =>
             fetch(EXPO_PUSH_URL, {
               method: 'POST',

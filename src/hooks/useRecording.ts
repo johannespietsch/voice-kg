@@ -84,6 +84,17 @@ export function useRecording() {
         stopRecording();
       }, MAX_RECORDING_DURATION_MS);
     } catch (err) {
+      // Clean up the recording if it was started
+      if (recordingRef.current) {
+        try {
+          await recordingRef.current.stopAndUnloadAsync();
+        } catch {
+          // ignore cleanup errors
+        }
+        recordingRef.current = null;
+      }
+      clearTimers();
+      await Audio.setAudioModeAsync({ allowsRecordingIOS: false });
       store.setState('error');
       store.setError(String(err));
     }

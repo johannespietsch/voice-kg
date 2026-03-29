@@ -97,18 +97,26 @@ Be concise: 2–4 sentences unless more detail is clearly needed.`,
   const encoder = new TextEncoder();
   const readable = new ReadableStream({
     async start(controller) {
-      for await (const chunk of stream) {
-        if (
-          chunk.type === 'content_block_delta' &&
-          chunk.delta.type === 'text_delta'
-        ) {
-          controller.enqueue(
-            encoder.encode(`data: ${chunk.delta.text}\n\n`),
-          );
+      try {
+        for await (const chunk of stream) {
+          if (
+            chunk.type === 'content_block_delta' &&
+            chunk.delta.type === 'text_delta'
+          ) {
+            controller.enqueue(
+              encoder.encode(`data: ${chunk.delta.text}\n\n`),
+            );
+          }
         }
+        controller.enqueue(encoder.encode('data: [DONE]\n\n'));
+      } catch (err) {
+        console.error('[advice] Stream error:', err);
+        controller.enqueue(
+          encoder.encode(`data: [ERROR] Stream interrupted\n\n`),
+        );
+      } finally {
+        controller.close();
       }
-      controller.enqueue(encoder.encode('data: [DONE]\n\n'));
-      controller.close();
     },
   });
 

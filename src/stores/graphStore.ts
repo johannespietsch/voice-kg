@@ -90,15 +90,11 @@ export const useGraphStore = create<GraphStore>((set, get) => ({
     if (!pending) return;
 
     if (action === 'merge' && existingEntityId) {
-      // Merge: update existing entity mention count, delete pending
+      // Merge: atomically increment mention count, then update last_seen_at
+      await supabase.rpc('increment_mention_count', { entity_id: existingEntityId });
       await supabase
         .from('entities')
-        .update({
-          mention_count: supabase.rpc('increment_mention_count' as never, {
-            entity_id: existingEntityId,
-          }) as never,
-          last_seen_at: new Date().toISOString(),
-        })
+        .update({ last_seen_at: new Date().toISOString() })
         .eq('id', existingEntityId);
     }
 

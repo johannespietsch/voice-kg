@@ -159,15 +159,21 @@ Deno.serve(async (req) => {
 
       if (!toId) continue;
 
-      // Check for existing edge
-      const { data: existing } = await supabase
+      // Check for existing edge (handle NULL from_entity_id for user-to-entity edges)
+      let query = supabase
         .from('relationships')
         .select('id, weight, source_entry_ids')
         .eq('user_id', user_id)
-        .eq('from_entity_id', fromId ?? '')
         .eq('to_entity_id', toId)
-        .eq('type', rel.type)
-        .maybeSingle();
+        .eq('type', rel.type);
+
+      if (fromId === null) {
+        query = query.is('from_entity_id', null);
+      } else {
+        query = query.eq('from_entity_id', fromId);
+      }
+
+      const { data: existing } = await query.maybeSingle();
 
       if (existing) {
         await supabase

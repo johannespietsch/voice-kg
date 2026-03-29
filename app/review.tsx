@@ -23,9 +23,12 @@ export default function ReviewScreen() {
     segments: string;
   }>();
 
-  const segments: TranscriptionSegment[] = params.segments
-    ? JSON.parse(params.segments)
-    : [];
+  let segments: TranscriptionSegment[] = [];
+  try {
+    segments = params.segments ? JSON.parse(params.segments) : [];
+  } catch {
+    // malformed segments param — fall back to empty
+  }
   const averageConfidence = parseFloat(params.averageConfidence ?? '0.8');
   const durationMs = parseInt(params.durationMs ?? '0', 10);
 
